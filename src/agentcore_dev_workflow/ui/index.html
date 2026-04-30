@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentCore PR Review Console</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AgentCore Dev Workflow</p>
+        <h1>Submit a pull request review and inspect the tool-backed reasoning trail.</h1>
+        <p class="lede">This console shows the review summary, grounded findings, recommendation, guardrails, and explainability output from the mini-agent runtime.</p>
+      </div>
+      <div class="hero-card">
+        <span>Runtime + Gateway</span>
+        <strong>PR Review Flow</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel compose">
+        <div class="panel-head">
+          <h2>Review Request</h2>
+          <button id="loadExampleBtn" class="ghost">Load Example</button>
+        </div>
+
+        <label>
+          Example Request
+          <select id="exampleSelect"></select>
+        </label>
+
+        <div class="grid two">
+          <label>
+            Request ID
+            <input id="requestId" value="req-pr-100">
+          </label>
+          <label>
+            Pull Request ID
+            <input id="pullRequestId" value="pr_100">
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Repository
+            <input id="repository" value="acme/platform">
+          </label>
+          <label>
+            Reviewer Profile
+            <input id="reviewerProfile" value="senior_backend_reviewer">
+          </label>
+        </div>
+
+        <label>
+          Review Goal
+          <textarea id="reviewGoal" rows="5">Provide a risk-focused PR review</textarea>
+        </label>
+
+        <button id="runBtn" class="primary">Run Review</button>
+      </div>
+
+      <div class="panel overview">
+        <div class="panel-head">
+          <h2>Review Outcome</h2>
+        </div>
+        <div id="summaryCard" class="summary-card empty">Run a review request to see the result.</div>
+        <div id="findingsList" class="stack empty">No findings yet.</div>
+      </div>
+    </section>
+
+    <section class="workspace secondary">
+      <div class="panel explainability">
+        <div class="panel-head">
+          <h2>Explainability</h2>
+        </div>
+        <pre id="traceJson" class="json-view"></pre>
+      </div>
+
+      <div class="panel raw">
+        <div class="panel-head">
+          <h2>Raw Response</h2>
+        </div>
+        <pre id="responseJson" class="json-view"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

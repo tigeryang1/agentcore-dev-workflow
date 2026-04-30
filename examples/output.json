@@ -1,0 +1,55 @@
+{
+  "request_id": "req-pr-100",
+  "status": "completed",
+  "recommendation": "changes_requested",
+  "summary": "The PR adds useful behavior, but it introduces at least one high-risk pattern that should be corrected before merge.",
+  "findings": [
+    {
+      "severity": "high",
+      "file_path": "runtime/reviewer.py",
+      "title": "Broad exception handling masks gateway failures",
+      "evidence": "The diff catches Exception around the gateway call and substitutes cached data, which can hide real MCP tool errors.",
+      "suggested_fix": "Catch only expected gateway exceptions and surface the failure path in the runtime result."
+    },
+    {
+      "severity": "medium",
+      "file_path": "runtime/reviewer.py",
+      "title": "Fallback path returns unvalidated cached payload",
+      "evidence": "The cache fallback does not verify that the cached payload matches the current pull request id.",
+      "suggested_fix": "Validate the cached record against the active pull request before using it."
+    }
+  ],
+  "guardrails": {
+    "grounded_in_diff": true,
+    "insufficient_context": false,
+    "finding_limit_applied": false
+  },
+  "explainability": {
+    "summary": "The runtime fetched PR data and review guidelines, matched heuristics against the changed diff, and emitted only grounded findings.",
+    "decision_trace": [
+      "Fetched pull request data with get_pull_request",
+      "Fetched review policies with search_review_guidelines",
+      "Detected broad exception handling in a changed Python file",
+      "Detected stale-cache risk in the fallback path",
+      "Recommendation set to changes_requested because at least one high-severity finding exists"
+    ],
+    "tool_trace": [
+      {
+        "tool": "get_pull_request",
+        "reason": "Load PR metadata and changed diffs",
+        "details": {
+          "pull_request_id": "pr_100",
+          "success": true
+        }
+      },
+      {
+        "tool": "search_review_guidelines",
+        "reason": "Load applicable review heuristics and guardrails",
+        "details": {
+          "query": "Provide a risk-focused PR review Add retry path for MCP gateway failures Adds retry logic and cache fallback for PR review gateway calls.",
+          "success": true
+        }
+      }
+    ]
+  }
+}
